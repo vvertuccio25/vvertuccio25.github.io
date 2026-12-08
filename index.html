@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vance Vertuccio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555555;
+      --border: #e5e5e5;
+      --accent: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Hero / About */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 1rem;
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .hero-text h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-bio {
+      color: var(--text);
+      max-width: 60ch;
+    }
+
+    /* Two-column section layout */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .entry {
+      margin-bottom: 1.75rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+
+    .entry-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .entry-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      color: var(--text);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .skills-list li {
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      background-color: #fafafa;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .empty-note {
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="#about" class="nav-brand">Vance Vertuccio</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <img src="photo.jpg" alt="Vance Vertuccio" class="profile-photo" />
+      <div class="hero-text">
+        <h1>Vance Vertuccio</h1>
+        <p class="hero-subtitle">Bachelor of Science in Finance (Honors College) &middot; University of Massachusetts Lowell (UML) &middot; Lowell, MA</p>
+        <p class="hero-bio">
+          Undergraduate Finance student at the University of Massachusetts Lowell (Honors College), expected to graduate in May 2029, with experience in labor and operations at RGV Pools, team leadership as Pelham High School Golf Team Captain, long-term personal investing, and clothing reselling on Depop.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-grid">
+        <h2 class="section-title">Experience</h2>
+        <div>
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">RGV Pools &mdash; Laborer</span>
+              <span class="entry-meta">June 2025 &ndash; Present &middot; Pelham, NH</span>
+            </div>
+            <ul class="clean-list">
+              <li>Assisted with pool installation and maintenance, contributing to efficient project completion</li>
+              <li>Operated tools and equipment while maintaining strict safety standards</li>
+              <li>Collaborated with team members to complete projects on schedule</li>
+              <li>Developed strong work ethic, time management, and problem-solving skills</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Pelham High School Golf Team &mdash; Captain</span>
+              <span class="entry-meta">Senior Year</span>
+            </div>
+            <ul class="clean-list">
+              <li>Led and supported team members during practices and matches</li>
+              <li>Demonstrated leadership, communication, and accountability</li>
+              <li>Helped maintain a positive and competitive team environment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-grid">
+        <h2 class="section-title">Projects</h2>
+        <div>
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Personal Investing</span>
+            </div>
+            <p>Personal investing experience focused on long-term strategies, primarily in the S&amp;P 500.</p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Depop Clothing Reselling</span>
+            </div>
+            <p>Reselling clothing on Depop, including pricing, marketing, and customer interaction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-grid">
+        <h2 class="section-title">Skills</h2>
+        <div>
+          <ul class="skills-list">
+            <li>Microsoft Excel (data organization, basic analysis)</li>
+            <li>Social Media &amp; Digital Platforms</li>
+            <li>Communication &amp; Teamwork</li>
+            <li>Time Management</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-grid">
+        <h2 class="section-title">Education</h2>
+        <div>
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">University of Massachusetts Lowell (UML)</span>
+              <span class="entry-meta">Expected Graduation: May 2029 &middot; Lowell, MA</span>
+            </div>
+            <p class="entry-subtitle">Bachelor of Science in Finance (Honors College) &middot; GPA: 3.7</p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Pelham High School</span>
+              <span class="entry-meta">Pelham, NH</span>
+            </div>
+            <p class="entry-subtitle">GPA: 4.0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-grid">
+        <h2 class="section-title">Interests</h2>
+        <div>
+          <p class="empty-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-grid">
+        <h2 class="section-title">Contact</h2>
+        <div>
+          <p>Lowell, MA</p>
+          <p><a href="mailto:vancevertuccio25@gmail.com" class="contact-link">vancevertuccio25@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Vance Vertuccio
+  </footer>
+</body>
+</html>
